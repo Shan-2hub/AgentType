@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: topic7-agent-types
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: AGENT_API_TOKEN
+        sync: false
+      - key: AGENT_DB_PATH
+        value: /var/data/agent.sqlite3
+      - key: VECTOR_DB_DIR
+        value: /var/data/chroma
+    disk:
+      name: agent-data
+      mountPath: /var/data
+      sizeGB: 1

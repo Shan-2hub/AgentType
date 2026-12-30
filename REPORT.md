@@ -20,3 +20,6 @@ The results illustrate the limitations of a purely reactive policy for a task re
 
 ## Limitations
 The agents are deterministic Python policies, not LLM/API-powered systems. USD 0/task reflects no external model API usage, not an estimate of production infrastructure cost. The benchmark is small and deterministic; results should not be generalized beyond this environment.
+
+## Optional model-backed service
+The repository also includes a separate OpenAI-backed FastAPI agent orchestrated by LangGraph. It exposes a restricted simulator tool interface, retrieves project documentation from a persistent Chroma vector collection using OpenAI embeddings, and stores conversation/run inputs and execution results in SQLite. API access requires a bearer token configured through environment secrets. This optional service is not included in the deterministic benchmark metrics and incurs provider charges when used.
